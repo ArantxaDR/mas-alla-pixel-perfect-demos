@@ -6,29 +6,12 @@ function App() {
 
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-        <h1>Más allá del pixel perfect. DEMO</h1>
-        </div>
-        
-      
-      </section>
-
-      <div className="ticks"></div>
-
+    <main>
       <section id="next-steps">
-        <div id="docs">
-          <Spinner/>
-        </div>
-        <div id="social">
-          <Skeleton/>
-        </div>
+        <Spinner />
+        <Skeleton />
       </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   )
 }
 

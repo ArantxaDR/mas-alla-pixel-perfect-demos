@@ -35,7 +35,6 @@ function Spinner(): JSX.Element {
     return (
         <div className="spinner-wrap" aria-live="polite" aria-busy="true">
             <div className="spinner" aria-label="Cargando" />
-            <p>Cargando pedidos…</p>
         </div>
     );
 }
