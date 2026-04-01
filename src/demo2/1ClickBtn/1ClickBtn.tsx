@@ -1,5 +1,5 @@
 import { useState, type JSX } from "react";
-import './1ClickBtn.css'
+import '../../styles.css'
 
 type Submission = {
     id: number;

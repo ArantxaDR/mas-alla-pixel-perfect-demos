@@ -1,0 +1,335 @@
+/* =========================
+   1. Base
+========================= */
+
+:root {
+  --bg: #2b2b2b;
+  --surface: #4a4a4a;
+  --text: #f1f1f1;
+  --muted: #9e9e9e;
+  --border: #d2d2d2;
+  --border-strong: #c6c6c6;
+  --primary: #01c095;
+  --primary-hover: #01ad86;
+  --secondary: #d2e968;
+  --secondary-hover: #bdd25e;
+  --focus: #a99df1;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-modal: 0 20px 50px rgba(15, 23, 42, 0.25);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 10px;
+}
+
+body {
+  margin-top: 2rem;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+dialog:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* =========================
+   2. Layout de demos
+========================= */
+
+.demo-card {
+  width: 100%;
+  max-width: 760px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.demo-card h1 {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+}
+
+.caption {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.status {
+  min-height: 24px;
+  margin: 16px 0 0;
+  color: var(--muted);
+}
+
+.results {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.results h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* =========================
+   3. UI reutilizable
+========================= */
+
+.primary-button,
+.secondary-button,
+.icon-button,
+.submit-button {
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.primary-button,
+.submit-button {
+  background: var(--primary);
+  color: white;
+}
+
+.primary-button:hover,
+.submit-button:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.secondary-button {
+  background: var(--secondary);
+  color: var(--bg);
+}
+
+.secondary-button:hover {
+  background: var(--secondary-hover);
+}
+
+.icon-button {
+  background: transparent;
+  color: var(--text);
+  padding: 8px 12px;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.submit-button:disabled,
+.primary-button:disabled,
+.secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field input,
+.background-content input {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  background: var(--text);
+}
+
+.background-content {
+  margin-top: 24px;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.background-content a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.submission-list,
+.order-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.submission-list li+li {
+  margin-top: 8px;
+}
+
+/* =========================
+   4. Demo 1
+========================= */
+
+.spinner-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: 16px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto;
+  border: 6px solid #e5e7eb;
+  border-top-color: var(--primary);
+  border-radius: 999px;
+  animation: spin 0.9s linear infinite;
+}
+
+.order-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.order-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.5fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.skeleton-block {
+  display: block;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,
+      #e5e7eb 25%,
+      #f3f4f6 50%,
+      #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-id {
+  width: 70%;
+}
+
+.skeleton-name {
+  width: 85%;
+}
+
+.skeleton-total {
+  width: 64px;
+  justify-self: end;
+}
+
+/* =========================
+   5. Demo 3
+========================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.56);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.modal,
+.dialog {
+  width: min(520px, calc(100vw - 32px));
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+}
+
+.modal {
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.dialog {
+  border: none;
+  padding: 0;
+}
+
+.dialog::backdrop {
+  background: rgba(15, 23, 42, 0.56);
+}
+
+.dialog-content {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+
+.modal h2,
+.dialog-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.modal p,
+.dialog-content p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.dialog-header,
+.modal-actions,
+.dialog-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.dialog-header {
+  align-items: start;
+  justify-content: space-between;
+}
+
+.modal-actions,
+.dialog-actions {
+  justify-content: flex-end;
+}
+
+/* =========================
+   6. Animaciones
+========================= */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}

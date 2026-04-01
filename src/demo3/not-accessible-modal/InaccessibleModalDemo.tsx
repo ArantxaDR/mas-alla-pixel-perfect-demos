@@ -1,5 +1,5 @@
 import { useState, type JSX } from "react";
-import './InaccessibleModalDemo.css'
+import '../../styles.css'
 
 type ModalProps = {
   isOpen: boolean;

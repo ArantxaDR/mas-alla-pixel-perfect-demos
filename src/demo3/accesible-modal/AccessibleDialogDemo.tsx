@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type JSX } from "react";
-import './AccessibleDialogDemo.css';
+import '../../styles.css';
 
 export default function AccessibleDialogModalDemo(): JSX.Element {
   const [isOpen, setIsOpen] = useState<boolean>(false);

@@ -1,4 +1,5 @@
 import { useState, type JSX } from "react";
+import '../../styles.css'
 
 type Submission = {
   id: number;

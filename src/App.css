@@ -73,7 +73,6 @@
 #next-steps {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--border);
   gap: 3rem;
   text-align: left;
 
