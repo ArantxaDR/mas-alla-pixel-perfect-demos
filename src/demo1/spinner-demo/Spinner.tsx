@@ -15,7 +15,7 @@ const fakeOrders: Order[] = [
     { id: "PED-1046", customer: "Clara Peña", total: "56,30 €" }
 ];
 
-function useOrders(delay = 2500): { data: Order[]; isLoading: boolean } {
+function useOrders(delay = 3500): { data: Order[]; isLoading: boolean } {
     const [data, setData] = useState<Order[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
 
